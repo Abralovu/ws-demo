@@ -28,6 +28,87 @@ input,select{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--lav-soft)}
 html,body{overflow-x:clip}
+.gal{position:relative}.gth{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:2}
+.gth button{width:54px;height:66px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.7);opacity:.75;transition:.3s}
+.gth button.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}.gth img{width:100%;height:100%;object-fit:cover;position:static!important;transform:none!important}
+/* stories */
+.stories{display:flex;gap:18px;overflow-x:auto;padding:6px 2px 4px;scrollbar-width:none}.stories::-webkit-scrollbar{display:none}
+.st-i{flex:none;display:flex;flex-direction:column;align-items:center;gap:8px;font-size:13px;width:84px;text-align:center}
+.st-i .rg{width:78px;height:78px;border-radius:50%;padding:3px;background:conic-gradient(from 210deg,#946CE9,#FDC6CC,#FBE6D1,#946CE9);transition:transform .3s var(--ease-out)}
+.st-i:hover .rg{transform:scale(1.06)}.st-i.seen .rg{background:var(--line)}
+.st-i .rg img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid #fff}
+.sv{position:fixed;inset:0;z-index:120;background:#0b0c10;display:none;align-items:center;justify-content:center}
+.sv.on{display:flex;animation:pg .35s var(--ease-out)}
+.sv .fr{position:relative;width:min(440px,100vw);height:min(100dvh,820px);border-radius:min(22px,4vw);overflow:hidden;background:#000}
+.sv .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:kb 6s linear forwards}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.12)}}
+.sv .bars{position:absolute;left:12px;right:12px;top:12px;display:flex;gap:4px;z-index:2}
+.sv .bars i{flex:1;height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}.sv .bars i b{display:block;height:100%;width:0;background:#fff}
+.sv .bars i.done b{width:100%}.sv .bars i.cur b{animation:bar 5s linear forwards}@keyframes bar{to{width:100%}}
+.sv .tp{position:absolute;left:16px;right:16px;top:26px;z-index:2;color:#fff;display:flex;justify-content:space-between;align-items:center;font-size:14px}
+.sv .tp button{color:#fff;font-size:26px;line-height:1}
+.sv .bt{position:absolute;left:16px;right:16px;bottom:18px;z-index:2;color:#fff}
+.sv .bt h4{font-size:26px;font-weight:500;letter-spacing:-.02em;margin:0 0 6px;text-shadow:0 2px 20px rgba(0,0,0,.4)}
+.sv .bt p{margin:0 0 14px;opacity:.9;font-size:15px;text-shadow:0 1px 12px rgba(0,0,0,.5)}
+.sv .bt .btn{width:100%;background:#fff;color:var(--ink)}
+.sv .nav-l,.sv .nav-r{position:absolute;top:0;bottom:90px;width:40%;z-index:1}.sv .nav-l{left:0}.sv .nav-r{right:0}
+.sv .fr::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(transparent,rgba(0,0,0,.65));pointer-events:none}
+/* partners */
+.trust{display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:26px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.trust span.l{font-size:13px;color:var(--muted);max-width:220px}
+.trust .lg{display:flex;gap:clamp(20px,4vw,56px);align-items:center;flex-wrap:wrap;font-weight:600;letter-spacing:.02em;font-size:clamp(15px,1.4vw,19px);color:#3b3e4a}
+.trust .lg b{font-weight:600;opacity:.8;transition:opacity .3s}.trust .lg b:hover{opacity:1}
+/* before/after */
+.ba{display:grid;grid-template-columns:1.1fr .9fr;gap:24px;align-items:stretch}
+.ba-box{position:relative;border-radius:var(--r-xl);overflow:hidden;aspect-ratio:4/3;user-select:none;touch-action:none;cursor:ew-resize;background:#ddd}
+.ba-box img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.ba-box .bf{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.ba-box .bf img{filter:sepia(.55) saturate(1.35) hue-rotate(-8deg) brightness(.93)}
+.ba-box .hd{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff;transform:translateX(-1px)}
+.ba-box .hd i{position:absolute;top:50%;left:50%;width:52px;height:52px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.18);font-style:normal;font-size:18px}
+.ba-box .lb{position:absolute;top:16px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.9);font-size:13px;font-weight:500}
+.ba-box .lb.l{left:16px}.ba-box .lb.r{right:16px}
+.ba-box .note{position:absolute;left:16px;bottom:14px;font-size:11px;color:#fff;opacity:.85;text-shadow:0 1px 6px rgba(0,0,0,.5)}
+.ba-tx{border-radius:var(--r-xl);background:var(--lav-soft);padding:clamp(28px,4vw,56px);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.vita{display:flex;gap:4px;margin-top:8px}.vita i{flex:1;height:34px;border-radius:8px;transition:transform .4s var(--ease-out),box-shadow .4s}
+.vita i.on{transform:translateY(-6px);box-shadow:0 0 0 2px var(--ink)}
+/* routine builder */
+.rb{display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start}
+.rb-step{margin-bottom:28px}.rb-step h3{font-size:17px;font-weight:500;margin:0 0 12px;display:flex;gap:10px;align-items:center}
+.rb-step h3 em{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:13px}
+.rb-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.rb-o{border-radius:18px;background:var(--tile);overflow:hidden;text-align:left;transition:box-shadow .3s,transform .3s var(--ease-out);box-shadow:0 0 0 1px transparent}
+.rb-o:hover{transform:translateY(-3px)}.rb-o.on{box-shadow:0 0 0 2px var(--ink)}
+.rb-o img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.rb-o div{padding:10px 12px 12px;font-size:14px}.rb-o small{display:block;color:var(--muted);margin-top:2px}
+.rb-sum{position:sticky;top:calc(var(--hdr) + 20px);border-radius:var(--r-xl);background:var(--dark);color:#fff;padding:28px}
+.rb-sum .ims{display:flex;margin:18px 0}.rb-sum .ims img{width:64px;height:80px;border-radius:12px;object-fit:cover;border:2px solid var(--dark);margin-right:-14px;transition:transform .4s var(--ease-out)}
+.rb-sum .ims img:hover{transform:translateY(-6px)}
+.rb-sum .row{display:flex;justify-content:space-between;padding:6px 0;font-size:15px;opacity:.9}
+.rb-sum .tot{display:flex;justify-content:space-between;align-items:baseline;margin:14px 0 18px;padding-top:14px;border-top:1px solid rgba(255,255,255,.15)}
+.rb-sum .tot b{font-size:32px;font-weight:500;letter-spacing:-.02em}.rb-sum s{opacity:.5;margin-right:8px}
+.rb-sum .btn{width:100%;background:#fff;color:var(--ink)}
+/* ingredients */
+.ing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.ing-c{border-radius:var(--r-lg);padding:26px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;transition:transform .5s var(--ease-out)}
+.ing-c:hover{transform:translateY(-6px)}
+.ing-c .mol{position:absolute;right:-46px;top:-46px;width:140px;height:140px;opacity:.18;transition:transform 1.2s var(--ease-out)}
+.ing-c:hover .mol{transform:rotate(40deg) scale(1.1)}
+.ing-c h3{font-size:22px;font-weight:500;letter-spacing:-.02em;margin:0 0 8px;max-width:80%}
+.ing-c p{margin:0;font-size:15px;color:#4a4d59}
+.ing-c .in{display:flex;gap:6px;flex-wrap:wrap;margin-top:16px}
+.ing-c .in button{font-size:12px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.75)}
+.ing-c .in button:hover{background:#fff}
+/* compare */
+.cmp{border-radius:var(--r-xl);overflow:hidden;border:1px solid var(--line)}
+.cmp-r{display:grid;grid-template-columns:1.4fr 1fr 1fr;align-items:center;border-top:1px solid var(--line)}
+.cmp-r:first-child{border-top:0;background:var(--tile);font-weight:500}
+.cmp-r>div{padding:18px 22px;font-size:15px}.cmp-r>div:nth-child(2){background:rgba(148,108,233,.07);font-weight:500}
+.ok{color:#2c8a4b}.no{color:#b04a4a}
+@media(max-width:900px){.ba,.rb{grid-template-columns:1fr}.ing{grid-template-columns:1fr 1fr}.rb-sum{position:static}.cmp-r>div{padding:14px 12px;font-size:13px}}
+@media(max-width:560px){.ing{grid-template-columns:1fr}.ing-c{min-height:0}.trust{flex-direction:column;align-items:flex-start;gap:14px}}
+.sticky-rb{display:none}
+
 @media(max-width:700px){.an-btn{display:none!important}}
 .wrap{max-width:1360px;margin:0 auto;padding:0 28px}
 h1,h2,h3,h4{font-weight:500;margin:0;letter-spacing:-.025em}
@@ -148,6 +229,8 @@ section.wrap+section.wrap{padding-top:120px}
 .card .ph{position:relative;border-radius:var(--r-lg);overflow:hidden;background:var(--tile);aspect-ratio:4/5;cursor:pointer}
 .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}
 .card:hover .ph img{transform:scale(1.06)}
+.card .ph img.alt{opacity:0;transition:opacity .6s var(--ease-out),transform 1s var(--ease-out)}
+@media(hover:hover){.card:hover .ph img.alt{opacity:1}}
 .card .tg{position:absolute;left:14px;top:14px;z-index:1;display:flex;gap:6px}
 .card .tg span{background:#fff;border-radius:999px;font-size:12px;padding:5px 11px;font-weight:500}
 .card .tg span.new{background:var(--lav);color:#fff}
@@ -443,6 +526,12 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
 }
 </style>
 <meta name="robots" content="noindex">
+<meta name="description" content="White Secret — дентальная про-косметика из Сибири: зубные пасты с гидроксиапатитом, отбеливающие полоски до 8 тонов, ополаскиватели, дентальные парфюмы и детские пасты Cuteq. Подбор ухода за минуту, подписка −10%.">
+<meta property="og:title" content="White Secret — улыбка, которую создают стоматологи">
+<meta property="og:description" content="Подбор ухода за минуту, наборы −15%, подписка с доставкой.">
+<meta property="og:image" content="img/l_spray.webp"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "White Secret", "legalName": "ООО «Вайт Секрет Интернешнл»", "url": "https://whitesecret.ru", "description": "Дентальная про-косметика из Сибири, созданная практикующими стоматологами клиники Smile Gallery"}, {"@context": "https://schema.org", "@type": "ItemList", "name": "Продукты White Secret", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Siberian Care", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "835", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Mineral Repair", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "640", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Gold", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "695", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Cuteq Киви-Лайм", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "950", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "Cuteq Клубника", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "950", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "Cuteq Груша-Мята", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "950", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "Liquid Gingi", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "740", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "Liquid White", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "740", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Product", "name": "Liquid Pro", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "740", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "Product", "name": "Breath Blue Mint", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "990", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 11, "item": {"@type": "Product", "name": "Breath Tasty Green", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "990", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 12, "item": {"@type": "Product", "name": "Breath Green Tea", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1299", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 13, "item": {"@type": "Product", "name": "Breath Vanilla Black", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1299", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 14, "item": {"@type": "Product", "name": "Порошок Snow", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1540", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 15, "item": {"@type": "Product", "name": "Sensitive Start", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1600", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 16, "item": {"@type": "Product", "name": "Sensitive", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "2500", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 17, "item": {"@type": "Product", "name": "Intenso Start", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1970", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 18, "item": {"@type": "Product", "name": "Intenso", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "3080", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 19, "item": {"@type": "Product", "name": "Dry Power 7", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "2520", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 20, "item": {"@type": "Product", "name": "Dry Power 14", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "3670", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 21, "item": {"@type": "Product", "name": "Ultimate 7", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "2630", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 22, "item": {"@type": "Product", "name": "Ultimate Max", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "3830", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}]}]</script>
+
 <link rel="preload" as="image" href="img/l_spray.webp" fetchpriority="high">
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.tgInit&&tgInit()"></script>
 </head>
@@ -494,7 +583,15 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
     </div>
   </div>
 
-  <div class="mq"><div class="tr" id="mq"></div></div>
+
+  <section class="wrap" style="padding-top:36px">
+    <div class="stories" id="stories" data-r></div>
+  </section>
+  <section class="wrap" style="padding-top:28px">
+    <div class="trust" data-r><span class="l">Продаётся в&nbsp;сетях и&nbsp;у&nbsp;партнёров — более 250 точек в&nbsp;4&nbsp;странах</span>
+      <div class="lg"><b>Золотое Яблоко</b><b>Доктор Слон</b><b>VISAGEHALL</b><b>Smile Gallery</b><b>Ozon</b><b>Wildberries</b></div></div>
+  </section>
+  <div class="mq" style="margin-top:28px"><div class="tr" id="mq"></div></div>
 
   <section class="wrap">
     <div class="sec-h" data-r>
@@ -516,6 +613,29 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
     <div style="text-align:center;margin-top:48px" data-r><button class="link" onclick="go('catalog')">Смотреть все 22 продукта</button></div>
   </section>
 
+  <section class="wrap">
+    <div class="sec-h" data-r><h2 class="h2">До 8 тонов<br>за один курс</h2><p class="lead">Потяните ползунок. Полоски работают на&nbsp;пероксиде карбамида и&nbsp;не&nbsp;повреждают эмаль — эффект виден после первой процедуры.</p></div>
+    <div class="ba">
+      <div class="ba-box" id="ba" data-r>
+        <img src="img/l_shade.webp" alt="" loading="lazy">
+        <div class="bf" id="baBf"><img src="img/l_shade.webp" alt="" loading="lazy"></div>
+        <div class="hd" id="baHd"><i>⟷</i></div>
+        <span class="lb l">До</span><span class="lb r">После курса</span>
+        <span class="note">Иллюстрация эффекта · в рабочей версии — реальные фото клиентов</span>
+      </div>
+      <div class="ba-tx" data-r>
+        <div><div class="kicker">Шкала Vita</div>
+          <div class="vita" id="vita"></div>
+          <p class="lead" style="margin-top:22px" id="vitaT">Курс полосок — до 8 тонов светлее.</p></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn" onclick="openProduct('intenso')">Intenso · 3 080 ₽</button>
+          <button class="btn o" onclick="startQuiz('ba')">Какие полоски мне?</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
   <section class="wrap" >
     <div class="dark" data-r="scale">
       <div class="glow"></div>
@@ -529,6 +649,19 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
         <div class="qdemo" id="qdemo"></div>
       </div>
     </div>
+  </section>
+
+  <section class="wrap" id="routine">
+    <div class="sec-h" data-r><h2 class="h2">Соберите свою рутину</h2><p class="lead">Три шага ухода — паста, ополаскиватель и&nbsp;парфюм. Наборы из&nbsp;трёх средств дешевле на&nbsp;15%.</p></div>
+    <div class="rb">
+      <div id="rbSteps" data-r></div>
+      <div class="rb-sum" id="rbSum" data-r></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-h" data-r><h2 class="h2">Что внутри</h2><p class="lead">99,9% компонентов природного происхождения. Каждый работает на&nbsp;конкретную задачу — нажмите, чтобы увидеть средства.</p></div>
+    <div class="ing" id="ing"></div>
   </section>
 
   <section class="wrap" >
@@ -550,6 +683,19 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
           <div><b data-count="75">0</b><span>мл в тюбике</span></div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-h" data-r><h2 class="h2">Почему не&nbsp;обычная паста</h2><p class="lead">Рецептуры разрабатывают практикующие стоматологи клиники Smile Gallery и&nbsp;доктора наук.</p></div>
+    <div class="cmp" data-r>
+      <div class="cmp-r"><div></div><div>White Secret</div><div>Обычная паста из&nbsp;супермаркета</div></div>
+      <div class="cmp-r"><div>Гидроксиапатит — восстанавливает эмаль</div><div class="ok">✓ в&nbsp;линейке</div><div class="no">редко</div></div>
+      <div class="cmp-r"><div>Гуминовые кислоты, гиалуроновая кислота</div><div class="ok">✓</div><div class="no">—</div></div>
+      <div class="cmp-r"><div>Ферменты лактоферрин и&nbsp;лизоцим для детей</div><div class="ok">✓ Cuteq</div><div class="no">—</div></div>
+      <div class="cmp-r"><div>Компоненты природного происхождения</div><div class="ok">99,9%</div><div>по-разному</div></div>
+      <div class="cmp-r"><div>Разработано практикующими стоматологами</div><div class="ok">✓ Smile Gallery</div><div class="no">—</div></div>
+      <div class="cmp-r"><div>Подписка с&nbsp;доставкой и&nbsp;скидкой до&nbsp;20%</div><div class="ok">✓</div><div class="no">—</div></div>
     </div>
   </section>
 
@@ -622,6 +768,7 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
 <div class="page" id="p-done"><div class="wrap"><div class="done" id="done"></div></div></div>
 </main>
 
+<div class="sv" id="sv" onclick="if(event.target===this)closeStory()"><div class="fr" id="svFr"></div></div>
 <footer>
   <div class="wrap">
     <div class="ft">
@@ -672,34 +819,35 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
 <div class="toast" id="toast"></div>
 
 <script>
-const IMG=new Proxy({},{get:(t,k)=>'img/s/'+String(k)+'.webp'});
-const big=k=>'img/'+k+'.webp';
+const PK=k=>/^(siberian-care|mineral-repair|gold|cuteq-|liquid-|blue-mint|tasty-green|green-tea|vanilla-black|snow|strips-)/.test(k);
+const IMG=new Proxy({},{get:(t,k)=>(PK(String(k))?'img/s/p/':'img/s/')+String(k)+'.webp'});
+const big=k=>(PK(k)?'img/p/':'img/')+k+'.webp';
 const P=[
- {id:'siberian-care',n:'Siberian Care',c:'paste',v:'75 мл',p:835,img:'siberian',t:['gums','sensitivity','remin'],d:'Первая в России паста с гуминовыми кислотами. Гиалуроновая кислота увлажняет слизистую, гидроксиапатит укрепляет эмаль, экстракт смолы мирры — антисептическое действие.',isNew:1,pop:2},
- {id:'mineral-repair',n:'Mineral Repair',c:'paste',v:'',p:640,img:'mineral',t:['sensitivity','remin'],d:'Паста с гидроксиапатитом укрепляет эмаль. Подходит для чувствительных зубов, во время и после курса отбеливания.',pop:6},
+ {id:'siberian-care',n:'Siberian Care',c:'paste',v:'75 мл',p:835,img:'siberian-care',t:['gums','sensitivity','remin'],d:'Первая в России паста с гуминовыми кислотами. Гиалуроновая кислота увлажняет слизистую, гидроксиапатит укрепляет эмаль, экстракт смолы мирры — антисептическое действие.',isNew:1,pop:2},
+ {id:'mineral-repair',n:'Mineral Repair',c:'paste',v:'',p:640,img:'mineral-repair',t:['sensitivity','remin'],d:'Паста с гидроксиапатитом укрепляет эмаль. Подходит для чувствительных зубов, во время и после курса отбеливания.',pop:6},
  {id:'gold',n:'Gold',c:'paste',v:'',p:695,img:'gold',t:['whitening'],d:'Паста с частицами золота для отбеливания эмали. Папаин растворяет налёт, гиалуроновая кислота увлажняет слизистую.',pop:5},
- {id:'cuteq-kiwi',n:'Cuteq Киви-Лайм',c:'kids',v:'100 мл',p:950,img:'cuteq_k',t:['kids'],d:'Детская паста с ферментами слюны: лактоферрин и лизоцим против бактерий, ксилит против кариеса, гидроксиапатит для эмали.',isNew:1,pop:4},
- {id:'cuteq-straw',n:'Cuteq Клубника',c:'kids',v:'100 мл · 2–6 лет',p:950,img:'cuteq_s',t:['kids'],d:'Детская паста с ферментами для самых маленьких — без фторидов, с мягким клубничным вкусом.',isNew:1,pop:9},
- {id:'cuteq-pear',n:'Cuteq Груша-Мята',c:'kids',v:'100 мл · 5–12 лет',p:950,img:'cuteq_p',t:['kids'],d:'Детская паста с ферментами и фторидами для защиты от кариеса.',isNew:1,pop:10},
- {id:'liquid-gingi',n:'Liquid Gingi',c:'rinse',v:'250 мл',p:740,img:'lgingi',t:['gums','fresh'],d:'Освежающий ополаскиватель с тонким элегантным вкусом для ухода за дёснами: гиалуроновая кислота и экстракт плюмерии.',pop:7},
- {id:'liquid-white',n:'Liquid White',c:'rinse',v:'250 мл',p:740,img:'lwhite',t:['whitening','fresh'],d:'Ополаскиватель с отбеливающим эффектом. Фруктовые ферменты убирают белковый налёт, не вызывает жжения.',pop:8},
- {id:'liquid-pro',n:'Liquid Pro',c:'rinse',v:'250 мл',p:740,img:'lpro',t:['gums'],d:'Профессиональный антибактериальный ополаскиватель с хлоргексидином 0,2%. Без спирта, не окрашивает зубы.',pop:12},
- {id:'blue-mint',n:'Breath Blue Mint',c:'spray',v:'',p:990,img:'bluemint',t:['fresh'],d:'Дентальный парфюм: освежает дыхание, подавляет рост бактерий, устраняет сухость во рту.',pop:11},
- {id:'tasty-green',n:'Breath Tasty Green',c:'spray',v:'',p:990,img:'tastygreen',t:['fresh','gums'],d:'Гиалуроновая кислота, лизат лактобактерий, календула и софора — нормализует микрофлору.',pop:13},
- {id:'green-tea',n:'Breath Green Tea',c:'spray',v:'',p:1299,img:'greentea',t:['fresh'],d:'Ксилит, морская соль, пребиотики и экстракт зелёного чая — антибактериальный эффект.',isNew:1,pop:14},
- {id:'vanilla-black',n:'Breath Vanilla Black',c:'spray',v:'',p:1299,img:'vanilla',t:['fresh'],d:'Бромелайн замедляет образование налёта, гиалуронат натрия увлажняет. Тёплый ванильный аромат.',isNew:1,pop:15},
+ {id:'cuteq-kiwi',n:'Cuteq Киви-Лайм',c:'kids',v:'100 мл',p:950,img:'cuteq-kiwi',t:['kids'],d:'Детская паста с ферментами слюны: лактоферрин и лизоцим против бактерий, ксилит против кариеса, гидроксиапатит для эмали.',isNew:1,pop:4},
+ {id:'cuteq-straw',n:'Cuteq Клубника',c:'kids',v:'100 мл · 2–6 лет',p:950,img:'cuteq-straw',t:['kids'],d:'Детская паста с ферментами для самых маленьких — без фторидов, с мягким клубничным вкусом.',isNew:1,pop:9},
+ {id:'cuteq-pear',n:'Cuteq Груша-Мята',c:'kids',v:'100 мл · 5–12 лет',p:950,img:'cuteq-pear',t:['kids'],d:'Детская паста с ферментами и фторидами для защиты от кариеса.',isNew:1,pop:10},
+ {id:'liquid-gingi',n:'Liquid Gingi',c:'rinse',v:'250 мл',p:740,img:'liquid-gingi',t:['gums','fresh'],d:'Освежающий ополаскиватель с тонким элегантным вкусом для ухода за дёснами: гиалуроновая кислота и экстракт плюмерии.',pop:7},
+ {id:'liquid-white',n:'Liquid White',c:'rinse',v:'250 мл',p:740,img:'liquid-white',t:['whitening','fresh'],d:'Ополаскиватель с отбеливающим эффектом. Фруктовые ферменты убирают белковый налёт, не вызывает жжения.',pop:8},
+ {id:'liquid-pro',n:'Liquid Pro',c:'rinse',v:'250 мл',p:740,img:'liquid-pro',t:['gums'],d:'Профессиональный антибактериальный ополаскиватель с хлоргексидином 0,2%. Без спирта, не окрашивает зубы.',pop:12},
+ {id:'blue-mint',n:'Breath Blue Mint',c:'spray',v:'',p:990,img:'blue-mint',t:['fresh'],d:'Дентальный парфюм: освежает дыхание, подавляет рост бактерий, устраняет сухость во рту.',pop:11},
+ {id:'tasty-green',n:'Breath Tasty Green',c:'spray',v:'',p:990,img:'tasty-green',t:['fresh','gums'],d:'Гиалуроновая кислота, лизат лактобактерий, календула и софора — нормализует микрофлору.',pop:13},
+ {id:'green-tea',n:'Breath Green Tea',c:'spray',v:'',p:1299,img:'green-tea',t:['fresh'],d:'Ксилит, морская соль, пребиотики и экстракт зелёного чая — антибактериальный эффект.',isNew:1,pop:14},
+ {id:'vanilla-black',n:'Breath Vanilla Black',c:'spray',v:'',p:1299,img:'vanilla-black',t:['fresh'],d:'Бромелайн замедляет образование налёта, гиалуронат натрия увлажняет. Тёплый ванильный аромат.',isNew:1,pop:15},
  {id:'snow',n:'Порошок Snow',c:'powder',v:'',p:1540,img:'snow',t:['whitening'],d:'Полировка и бережное отбеливание, очищение от налёта. Можно использовать вместо пасты ежедневно.',pop:16},
- {id:'sensitive-start',n:'Sensitive Start',c:'strips',v:'7 полосок',p:1600,img:'sensitive',t:['whitening','sensitivity'],d:'Мягкое отбеливание для чувствительных зубов. Процедура 30 минут, эффект заметен с первого применения.',pop:17},
- {id:'sensitive',n:'Sensitive',c:'strips',v:'14 полосок',p:2500,img:'sensitive',t:['whitening','sensitivity'],d:'Полный курс бережного отбеливания для чувствительных зубов: до 8 тонов по шкале Vita.',pop:18},
- {id:'intenso-start',n:'Intenso Start',c:'strips',v:'7 полосок',p:1970,img:'intenso',t:['whitening'],d:'Быстрый эффект: процедура от 20 минут.',pop:19},
- {id:'intenso',n:'Intenso',c:'strips',v:'14 полосок',p:3080,img:'intenso',t:['whitening'],d:'Полный курс с быстрым эффектом, процедура от 20 минут.',pop:20},
- {id:'dry-power-7',n:'Dry Power 7',c:'strips',v:'7 полосок',p:2520,img:'drypower',t:['whitening'],d:'Мощный курс отбеливания, процедура 30–60 минут.',pop:21},
- {id:'dry-power-14',n:'Dry Power 14',c:'strips',v:'14 полосок',p:3670,img:'drypower',t:['whitening'],d:'Мощный двухнедельный курс отбеливающих полосок. Процедура 30–60 минут, до 8 тонов по шкале Vita после курса.',hit:1,pop:1},
- {id:'ultimate-7',n:'Ultimate 7',c:'strips',v:'7 полосок',p:2630,img:'ultimate',t:['whitening'],d:'Удобный мощный курс, процедура 30–60 минут.',pop:22},
- {id:'ultimate-max',n:'Ultimate Max',c:'strips',v:'14 полосок',p:3830,img:'ultimate',t:['whitening'],d:'Максимальный курс отбеливания для заметного результата.',pop:3},
+ {id:'sensitive-start',n:'Sensitive Start',c:'strips',v:'7 полосок',p:1600,img:'strips-sensitive',t:['whitening','sensitivity'],d:'Мягкое отбеливание для чувствительных зубов. Процедура 30 минут, эффект заметен с первого применения.',pop:17},
+ {id:'sensitive',n:'Sensitive',c:'strips',v:'14 полосок',p:2500,img:'strips-sensitive',t:['whitening','sensitivity'],d:'Полный курс бережного отбеливания для чувствительных зубов: до 8 тонов по шкале Vita.',pop:18},
+ {id:'intenso-start',n:'Intenso Start',c:'strips',v:'7 полосок',p:1970,img:'strips-intenso',t:['whitening'],d:'Быстрый эффект: процедура от 20 минут.',pop:19},
+ {id:'intenso',n:'Intenso',c:'strips',v:'14 полосок',p:3080,img:'strips-intenso',t:['whitening'],d:'Полный курс с быстрым эффектом, процедура от 20 минут.',pop:20},
+ {id:'dry-power-7',n:'Dry Power 7',c:'strips',v:'7 полосок',p:2520,img:'strips-dry',t:['whitening'],d:'Мощный курс отбеливания, процедура 30–60 минут.',pop:21},
+ {id:'dry-power-14',n:'Dry Power 14',c:'strips',v:'14 полосок',p:3670,img:'strips-dry',t:['whitening'],d:'Мощный двухнедельный курс отбеливающих полосок. Процедура 30–60 минут, до 8 тонов по шкале Vita после курса.',hit:1,pop:1},
+ {id:'ultimate-7',n:'Ultimate 7',c:'strips',v:'7 полосок',p:2630,img:'strips-ultimate',t:['whitening'],d:'Удобный мощный курс, процедура 30–60 минут.',pop:22},
+ {id:'ultimate-max',n:'Ultimate Max',c:'strips',v:'14 полосок',p:3830,img:'strips-ultimate',t:['whitening'],d:'Максимальный курс отбеливания для заметного результата.',pop:3},
 ];
 const CATS={paste:'Зубные пасты',strips:'Отбеливающие полоски',rinse:'Ополаскиватели',spray:'Дентальные парфюмы',kids:'Детские пасты',powder:'Порошки'};
-const TASKS={whitening:['Отбеливание','var(--lav-soft)','l_shade'],sensitivity:['Чувствительность','var(--sky)','mineral'],gums:['Здоровье дёсен','var(--mint)','lgingi'],fresh:['Свежесть дыхания','var(--peach)','l_spray'],remin:['Укрепление эмали','var(--sand)','l_lying'],kids:['Уход для ребёнка','var(--pink)','l_kids']};
+const TASKS={whitening:['Отбеливание','var(--lav-soft)','l_shade'],sensitivity:['Чувствительность','var(--sky)','mineral-repair-2'],gums:['Здоровье дёсен','var(--mint)','liquid-gingi-2'],fresh:['Свежесть дыхания','var(--peach)','l_spray'],remin:['Укрепление эмали','var(--sand)','l_lying'],kids:['Уход для ребёнка','var(--pink)','l_kids']};
 const FREE=2500;
 const $=id=>document.getElementById(id);
 const byId=id=>P.find(x=>x.id===id);
@@ -737,7 +885,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeAll()});
 function card(x,i){
   const tg=[x.hit?'<span>Лидер продаж</span>':'',x.isNew?'<span class="new">Новинка</span>':''].join('');
   return `<div class="card" style="animation-delay:${(i||0)*40}ms">
-    <div class="ph" onclick="openProduct('${x.id}')"><div class="tg">${tg}</div><img src="${IMG[x.img]}" alt="${x.n}" loading="lazy" draggable="false">
+    <div class="ph" onclick="openProduct('${x.id}')"><div class="tg">${tg}</div><img src="${IMG[x.img]}" alt="${x.n}" loading="lazy" decoding="async" draggable="false"><img class="alt" src="${IMG[x.img+'-2']}" alt="" loading="lazy" decoding="async" draggable="false">
     <button class="qa" onclick="event.stopPropagation();addToCart('${x.id}',1,false,'quick_add',this)">Добавить в корзину</button></div>
     <div class="bd"><span class="nm" onclick="openProduct('${x.id}')">${x.n}</span><span class="pr">${rub(x.p)}</span>
     <span class="ds">${CATS[x.c]}${x.v?' · '+x.v:''}</span><span class="sp">${rub(sp(x.p))} по подписке</span></div></div>`;
@@ -747,7 +895,7 @@ function card(x,i){
 const HERO_W=['Улыбка,','которую','создают','стоматологи'];
 const SLIDES=[['l_spray','blue-mint'],['l_shade','dry-power-14'],['l_group','liquid-white'],['l_lying','mineral-repair'],['l_kids','cuteq-kiwi']];
 let slideI=0,slideT;
-function renderHome(){
+function renderHome(){renderStories();renderRB();renderIng();if(!window._ba){window._ba=1;setTimeout(initBA,60)}
   $('heroH').innerHTML=HERO_W.map((w,i)=>`<span class="w"><span style="animation-delay:${.15+i*.09}s">${w}</span></span>`).join(' ');
   $('stage').insertAdjacentHTML('afterbegin',SLIDES.map(([im,id],i)=>`<div class="slide ${i?'':'on'}"><img src="${big(im)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async"></div>`).join(''));
   $('dots').innerHTML=SLIDES.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
@@ -756,7 +904,7 @@ function renderHome(){
   $('mq').innerHTML=[...mq,...mq].map(t=>`<span>${t}</span>`).join('');
   $('tasks').innerHTML=Object.entries(TASKS).map(([k,[n,bg,pid]])=>{const c=P.filter(x=>x.t.includes(k)).length;return `<button class="task" data-r style="background:${bg}" onclick="go('catalog');setTask('${k}');track('task_select',{task:'${k}'})"><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>${n}</h3><span class="n">${c} ${c<5?'средства':'средств'}</span><img src="${IMG[pid]}" alt="" loading="lazy"></button>`}).join('');
   setRail('hits');
-  $('featImg').src=big('siberian');
+  $('featImg').src=big('siberian-care-2');
   qdemoLoop();
   $('faq').innerHTML=FAQ.map(([q,a])=>accItem(q,a)).join('');
   maniSplit();
@@ -826,7 +974,7 @@ function dDate(a,b){const f=n=>new Date(Date.now()+n*864e5).toLocaleDateString('
 function drawPM(){
   const x=byId(pmId);let u=byId(UP[x.c]);if(u.id===x.id)u=byId('cuteq-kiwi');
   const price=pmSub?sp(x.p):x.p;
-  $('pmod').innerHTML=`<div class="gal" onmousemove="pz(event,this)" onmouseleave="this.querySelector('img').style.transform=''"><img src="${big(x.img)}" alt="${x.n}"></div>
+  $('pmod').innerHTML=`<div class="gal" onmousemove="pz(event,this)" onmouseleave="this.querySelector('img').style.transform=''"><img id="galImg" src="${big(x.img)}" alt="${x.n}"><div class="gth">${[x.img,x.img+'-2'].map((k,i)=>`<button class="${i?'':'on'}" onclick="event.stopPropagation();$('galImg').src='${big(k)}';this.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===this))"><img src="${IMG[k]}" alt=""></button>`).join('')}</div></div>
   <div class="bd"><button class="icon-btn x" onclick="closeAll()" aria-label="Закрыть"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
     <div class="kicker">${CATS[x.c]}${x.isNew?' · новинка':''}</div>
     <h2 class="h2" style="margin-top:12px">${x.n}</h2>${x.v?`<div class="muted" style="margin-top:6px">${x.v}</div>`:''}
@@ -864,7 +1012,7 @@ function fly(el,id){
   setTimeout(()=>{f.remove();const c=$('cnt');c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')},820);
 }
 function updCnt(){const n=cart.reduce((s,l)=>s+l.q,0);$('cnt').textContent=n;$('cnt').classList.toggle('on',n>0)}
-const disc=l=>l.sub?(l.set?.15:.10):0;
+const disc=l=>l.set==='routine'?.15:l.sub?(l.set?.15:.10):0;
 const lineSum=l=>Math.round(byId(l.id).p*(1-disc(l)))*l.q;
 const subtotal=()=>cart.reduce((s,l)=>s+lineSum(l),0);
 const fullSum=()=>cart.reduce((s,l)=>s+byId(l.id).p*l.q,0);
@@ -883,16 +1031,76 @@ function renderCart(){
   $('cartF').innerHTML=`${f>s?`<div style="display:flex;justify-content:space-between;font-size:14px;color:var(--lav);margin-bottom:8px"><span>Скидка подписки</span><span>−${rub(f-s)}</span></div>`:''}<div class="tot"><span>Итого</span><span>${rub(s)}</span></div><button class="btn full" onclick="go('checkout');track('begin_checkout',{sum:${s}})">Оформить заказ <svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button><p class="muted" style="font-size:13px;text-align:center;margin:12px 0 0">Оплата СБП или картой · чек на почту</p>`;
 }
 
+
+/* ===== stories ===== */
+const STORIES=[
+ {t:'Хиты',img:'l_spray',h:'Дыхание как после чистки',p:'Дентальные парфюмы — 30 секунд и свежесть на 4 часа',id:'blue-mint'},
+ {t:'Отбеливание',img:'l_shade',h:'Заметно белее с первой процедуры',p:'Полоски Intenso — от 20 минут в день',id:'intenso'},
+ {t:'Детям',img:'l_kids',h:'Cuteq — паста, которую дети просят сами',p:'Ферменты слюны, ксилит, без лишнего',id:'cuteq-kiwi'},
+ {t:'Новинки',img:'siberian-care-2',h:'Siberian Care',p:'Первая в России паста с гуминовыми кислотами',id:'siberian-care'},
+ {t:'Дёсны',img:'liquid-gingi-2',h:'Liquid Gingi',p:'Ополаскиватель с гиалуроновой кислотой и плюмерией',id:'liquid-gingi'},
+ {t:'Эмаль',img:'mineral-repair-2',h:'Mineral Repair',p:'Гидроксиапатит укрепляет эмаль и снижает чувствительность',id:'mineral-repair'},
+ {t:'Порошок',img:'l_snow',h:'Snow',p:'Полировка и бережное отбеливание каждый день',id:'snow'},
+ {t:'Команда',img:'l_lying',h:'Создано стоматологами',p:'Рецептуры клиники Smile Gallery, Новосибирск',id:null},
+];
+let svI=0,svT=null;const seen=new Set();
+function renderStories(){$('stories').innerHTML=STORIES.map((x,i)=>`<button class="st-i ${seen.has(i)?'seen':''}" onclick="openStory(${i})"><span class="rg"><img src="${IMG[x.img]}" alt="" loading="lazy"></span>${x.t}</button>`).join('')}
+function openStory(i){svI=i;$('sv').classList.add('on');lock(true);drawStory();track('story_open',{i})}
+function drawStory(){const x=STORIES[svI];seen.add(svI);clearTimeout(svT);
+ $('svFr').innerHTML=`<img src="${big(x.img)}" alt=""><div class="bars">${STORIES.map((_,j)=>`<i class="${j<svI?'done':j===svI?'cur':''}"><b></b></i>`).join('')}</div>
+ <div class="tp"><span>White Secret · ${x.t}</span><button onclick="closeStory()" aria-label="Закрыть">×</button></div>
+ <div class="nav-l" onclick="stepStory(-1)"></div><div class="nav-r" onclick="stepStory(1)"></div>
+ <div class="bt"><h4>${x.h}</h4><p>${x.p}</p>${x.id?`<button class="btn" onclick="closeStory();openProduct('${x.id}')">Смотреть · ${rub(byId(x.id).p)}</button>`:`<button class="btn" onclick="closeStory();go('home','about')">О бренде</button>`}</div>`;
+ svT=setTimeout(()=>stepStory(1),5000)}
+function stepStory(d){svI+=d;if(svI<0)svI=0;if(svI>=STORIES.length){closeStory();return}drawStory()}
+function closeStory(){clearTimeout(svT);$('sv').classList.remove('on');lock(false);renderStories()}
+document.addEventListener('keydown',e=>{if(!$('sv').classList.contains('on'))return;if(e.key==='ArrowRight')stepStory(1);if(e.key==='ArrowLeft')stepStory(-1);if(e.key==='Escape')closeStory()});
+
+/* ===== before/after ===== */
+const VITA=['#d9c38e','#dcc897','#dfcd9f','#e3d3a8','#e6d8b2','#eadebd','#ede3c7','#f0e8d1','#f3eddb','#f6f2e6','#f9f6ef','#fcfbf8'];
+function initBA(){const box=$('ba');if(!box)return;$('vita').innerHTML=VITA.map(c=>`<i style="background:${c}"></i>`).join('');
+ const set=p=>{p=Math.max(0,Math.min(1,p));$('baBf').style.clipPath=`inset(0 ${(1-p)*100}% 0 0)`;$('baHd').style.left=p*100+'%';
+  const k=Math.round((1-p)*8)+2;[...$('vita').children].forEach((el,i)=>el.classList.toggle('on',i===Math.min(11,k)));
+  $('vitaT').textContent=p>.85?'Исходный оттенок':p<.15?'После полного курса — до 8 тонов светлее':'Каждая процедура — плюс тон'};
+ let drag=false;const mv=e=>{const r=box.getBoundingClientRect();set((((e.touches?e.touches[0].clientX:e.clientX))-r.left)/r.width)};
+ box.addEventListener('pointerdown',e=>{drag=true;mv(e);track('ba_drag')});addEventListener('pointerup',()=>drag=false);box.addEventListener('pointermove',e=>{if(drag)mv(e)});
+ set(.5);
+ // autoplay hint once visible
+ const io2=new IntersectionObserver(es=>{if(es[0].isIntersecting){io2.disconnect();let t=0;const a=()=>{t+=.02;if(drag)return;set(.5+Math.sin(t*3)*.3);if(t<2.1)requestAnimationFrame(a);else set(.5)};a()}},{threshold:.5});io2.observe(box)}
+
+/* ===== routine builder ===== */
+const RB=[{k:'paste',t:'Зубная паста',ids:['siberian-care','mineral-repair','gold']},{k:'rinse',t:'Ополаскиватель',ids:['liquid-gingi','liquid-white','liquid-pro']},{k:'spray',t:'Дентальный парфюм',ids:['blue-mint','tasty-green','green-tea','vanilla-black']}];
+let rbSel={paste:'siberian-care',rinse:'liquid-gingi',spray:'blue-mint'};
+function renderRB(){$('rbSteps').innerHTML=RB.map((st,n)=>`<div class="rb-step"><h3><em>${n+1}</em>${st.t}</h3><div class="rb-opts">${st.ids.map(id=>{const x=byId(id);return `<button class="rb-o ${rbSel[st.k]===id?'on':''}" onclick="rbSel['${st.k}']='${id}';renderRB();track('routine_pick',{id:'${id}'})"><img src="${IMG[x.img]}" alt="" loading="lazy"><div>${x.n}<small>${rub(x.p)}</small></div></button>`}).join('')}</div></div>`).join('');
+ const xs=Object.values(rbSel).map(byId),full=xs.reduce((s,x)=>s+x.p,0),d=Math.round(full*.15);
+ $('rbSum').innerHTML=`<div class="kicker" style="color:#c8b6f5">Ваша рутина</div><div class="ims">${xs.map(x=>`<img src="${IMG[x.img]}" alt="">`).join('')}</div>
+ ${xs.map(x=>`<div class="row"><span>${x.n}</span><span>${rub(x.p)}</span></div>`).join('')}
+ <div class="tot"><span>Итого</span><span><s>${rub(full)}</s><b>${rub(full-d)}</b></span></div>
+ <button class="btn" onclick="rbAdd(this)">Добавить набор −15%</button><p style="font-size:13px;opacity:.6;margin:12px 0 0">Можно оформить подпиской — привезём, когда закончится</p>`}
+function rbAdd(btn){Object.values(rbSel).forEach((id,i)=>setTimeout(()=>addToCart(id,1,false,'routine',i===0?btn:null,'routine'),i*120));setTimeout(()=>toast('Рутина из 3 средств — в корзине, −15%'),400);track('routine_add',{ids:Object.values(rbSel)})}
+
+/* ===== ingredients ===== */
+const ING=[
+ ['Гидроксиапатит','Минерал, из которого состоит эмаль. Заполняет микротрещины и снижает чувствительность.','var(--sky)',['mineral-repair','siberian-care','cuteq-kiwi']],
+ ['Гуминовые кислоты','Природный комплекс из Сибири — поддерживает микрофлору и здоровье дёсен.','var(--mint)',['siberian-care']],
+ ['Гиалуроновая кислота','Увлажняет слизистую, снимает сухость во рту и раздражение дёсен.','var(--lav-soft)',['liquid-gingi','tasty-green','gold']],
+ ['Лактоферрин и лизоцим','Ферменты слюны — защищают детские зубы от бактерий мягко и без агрессии.','var(--pink)',['cuteq-kiwi','cuteq-straw','cuteq-pear']],
+ ['Папаин и бромелайн','Фруктовые ферменты растворяют белковый налёт и пигмент без абразива.','var(--peach)',['gold','liquid-white','vanilla-black']],
+ ['Ксилит','Природный сахарозаменитель: бактерии кариеса не могут его переработать.','var(--sand)',['green-tea','cuteq-straw']],
+];
+const MOL='<svg class="mol" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="9"/><circle cx="20" cy="28" r="6"/><circle cx="80" cy="30" r="7"/><circle cx="28" cy="80" r="6"/><circle cx="78" cy="78" r="5"/><path d="M42 45L25 32M58 46l16-12M44 57L32 74M58 57l15 16"/></svg>';
+function renderIng(){$('ing').innerHTML=ING.map(([h,p,bg,ids])=>`<div class="ing-c" data-r style="background:${bg}">${MOL}<div><h3>${h}</h3><p>${p}</p></div><div class="in">${ids.map(id=>`<button onclick="openProduct('${id}')">${byId(id).n}</button>`).join('')}</div></div>`).join('')}
+
 /* ===== квиз ===== */
 const Q=[
- {k:'who',q:'Для кого подбираем уход?',o:[['self','Для себя','@lwhite'],['kid','Для ребёнка','@cuteq_k']]},
+ {k:'who',q:'Для кого подбираем уход?',o:[['self','Для себя','@liquid-white-2'],['kid','Для ребёнка','@cuteq-kiwi-2']]},
  {k:'task',q:'Какая задача сейчас главная?',o:[['whitening','Отбеливание','✦'],['sensitivity','Чувствительность','≈'],['gums','Здоровье дёсен','◡'],['fresh','Свежесть дыхания','∿'],['remin','Укрепление эмали','◇']]},
  {k:'sens',q:'Бывает ли чувствительность зубов?',o:[['yes','Да, часто','●'],['some','Иногда','◐'],['no','Нет','○']]},
  {k:'time',q:'Сколько времени готовы уделять отбеливанию?',o:[['fast','До 20 минут в день','20'],['course','30–60 минут, хочу курс','60'],['daily','Только ежедневная чистка','2×']]},
  {k:'taste',q:'Какой вкус ближе?',o:[['mint','Мята','M'],['fruit','Фрукты и ягоды','F'],['any','Без разницы','—']]},
  {k:'fmt',q:'Как удобнее получать уход?',o:[['sub','Регулярно, по подписке −15%','↻'],['once','Разово','1']]},
 ];
-const QIMG={who:'l_lying',task:'l_shade',sens:'mineral',time:'l_snow',taste:'l_spray',fmt:'l_flat'};
+const QIMG={who:'l_lying',task:'l_shade',sens:'mineral-repair-2',time:'l_snow',taste:'l_spray',fmt:'l_flat'};
 let qi=0,ans={};
 function skipQ(k){const kid=ans.who==='kid';return ((k==='task'||k==='sens')&&kid)||(k==='time'&&(kid||ans.task!=='whitening'))}
 function startQuiz(src){qi=0;ans={};go('quiz');track('quiz_start',{source:src});drawQ()}
