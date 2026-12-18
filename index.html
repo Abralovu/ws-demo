@@ -28,6 +28,44 @@ input,select{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--lav-soft)}
 html,body{overflow-x:clip}
+/* island header */
+header{transition:transform .6s var(--ease-out),top .6s var(--ease-out),box-shadow .4s,background .4s}
+header .hdr{transition:max-width .7s var(--ease-out),padding .7s var(--ease-out),height .6s var(--ease-out)}
+header.isl{top:10px;background:transparent!important;box-shadow:none!important;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none}
+header.isl .hdr{max-width:860px;height:58px;padding:0 10px 0 14px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);box-shadow:0 12px 40px rgba(35,37,47,.14),inset 0 0 0 1px rgba(255,255,255,.6);pointer-events:auto}
+header.isl .nav{gap:18px;font-size:14px;margin-left:8px}
+.nav button{white-space:nowrap}
+header.isl .hdr{max-width:900px}
+header.isl .logo span{max-width:0;opacity:0}
+header.isl .proto{display:none}
+.logo span{display:inline-block;max-width:200px;overflow:hidden;transition:max-width .6s var(--ease-out),opacity .4s}
+header.hid{transform:translateY(-140%)}
+/* back to top */
+.totop{position:fixed;right:24px;bottom:24px;z-index:45;width:62px;height:62px;border-radius:50%;background:#fff;box-shadow:0 14px 40px rgba(35,37,47,.16);display:grid;place-items:center;transform:scale(0) rotate(-90deg);transition:transform .6s var(--ease-out);overflow:hidden}
+.totop.on{transform:none}
+.totop svg.rg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.totop svg.rg circle{fill:none;stroke-width:2.5}
+.totop .ar{position:relative;width:22px;height:22px;transition:transform .35s var(--ease-out)}
+.totop .pc{position:absolute;font-size:11px;font-weight:600;opacity:0;transform:translateY(14px);transition:.35s var(--ease-out)}
+@media(hover:hover){.totop:hover .ar{transform:translateY(-26px)}.totop:hover .pc{opacity:1;transform:none}}
+.totop.fly .ar{animation:fly .9s var(--ease-out)}
+@keyframes fly{0%{transform:none}35%{transform:translateY(-60px)}36%{transform:translateY(60px)}100%{transform:none}}
+.totop.fly{animation:pulse .9s var(--ease-out)}
+@keyframes pulse{30%{box-shadow:0 0 0 14px rgba(148,108,233,.18),0 14px 40px rgba(35,37,47,.16)}}
+@media(max-width:700px){.totop{right:16px;bottom:86px;width:52px;height:52px}}
+/* custom cursor */
+.cur{position:fixed;left:0;top:0;z-index:200;pointer-events:none;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--ink);transition:width .35s var(--ease-out),height .35s var(--ease-out),margin .35s var(--ease-out),background .3s;display:grid;place-items:center;color:#fff;font-size:12px;font-weight:500;mix-blend-mode:normal}
+.cur span{opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.big{width:86px;height:86px;margin:-43px 0 0 -43px;background:rgba(35,37,47,.88);backdrop-filter:blur(4px)}
+.cur.big span{opacity:1}
+.cur.hide{opacity:0}
+@media(hover:none){.cur{display:none}}
+/* heading mask reveal */
+.h2 .wm{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.1em;margin-bottom:-.1em}
+.h2 .wm>span{display:inline-block;transform:translateY(110%);transition:transform 1s var(--ease-out)}
+.in .h2 .wm>span,.h2.in .wm>span{transform:none}
+@media(prefers-reduced-motion:reduce){.h2 .wm>span{transform:none}.cur{display:none}}
+
 .gal{position:relative}.gth{position:absolute;left:16px;bottom:16px;display:flex;gap:8px;z-index:2}
 .gth button{width:54px;height:66px;border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.7);opacity:.75;transition:.3s}
 .gth button.on{opacity:1;box-shadow:0 0 0 2px var(--ink)}.gth img{width:100%;height:100%;object-fit:cover;position:static!important;transform:none!important}
@@ -193,6 +231,8 @@ section.wrap+section.wrap{padding-top:120px}
 .stage .dots i{width:28px;height:3px;border-radius:3px;background:rgba(255,255,255,.55);overflow:hidden;position:relative}
 .stage .dots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:prog 5s linear forwards}
 @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.stage .dots i.on::after{animation-duration:2.6s}
+.hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .float{position:absolute;right:-14px;top:18%;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px rgba(35,37,47,.12);font-size:13px;animation:fl 6s ease-in-out infinite}
 .float b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em}
 @keyframes fl{50%{transform:translateY(-10px)}}
@@ -532,7 +572,7 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
 <meta property="og:image" content="img/l_spray.webp"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">[{"@context": "https://schema.org", "@type": "Organization", "name": "White Secret", "legalName": "ООО «Вайт Секрет Интернешнл»", "url": "https://whitesecret.ru", "description": "Дентальная про-косметика из Сибири, созданная практикующими стоматологами клиники Smile Gallery"}, {"@context": "https://schema.org", "@type": "ItemList", "name": "Продукты White Secret", "itemListElement": [{"@type": "ListItem", "position": 1, "item": {"@type": "Product", "name": "Siberian Care", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "835", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 2, "item": {"@type": "Product", "name": "Mineral Repair", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "640", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 3, "item": {"@type": "Product", "name": "Gold", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "695", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 4, "item": {"@type": "Product", "name": "Cuteq Киви-Лайм", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "950", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 5, "item": {"@type": "Product", "name": "Cuteq Клубника", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "950", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 6, "item": {"@type": "Product", "name": "Cuteq Груша-Мята", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "950", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 7, "item": {"@type": "Product", "name": "Liquid Gingi", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "740", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 8, "item": {"@type": "Product", "name": "Liquid White", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "740", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 9, "item": {"@type": "Product", "name": "Liquid Pro", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "740", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 10, "item": {"@type": "Product", "name": "Breath Blue Mint", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "990", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 11, "item": {"@type": "Product", "name": "Breath Tasty Green", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "990", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 12, "item": {"@type": "Product", "name": "Breath Green Tea", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1299", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 13, "item": {"@type": "Product", "name": "Breath Vanilla Black", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1299", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 14, "item": {"@type": "Product", "name": "Порошок Snow", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1540", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 15, "item": {"@type": "Product", "name": "Sensitive Start", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1600", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 16, "item": {"@type": "Product", "name": "Sensitive", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "2500", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 17, "item": {"@type": "Product", "name": "Intenso Start", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "1970", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 18, "item": {"@type": "Product", "name": "Intenso", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "3080", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 19, "item": {"@type": "Product", "name": "Dry Power 7", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "2520", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 20, "item": {"@type": "Product", "name": "Dry Power 14", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "3670", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 21, "item": {"@type": "Product", "name": "Ultimate 7", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "2630", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}, {"@type": "ListItem", "position": 22, "item": {"@type": "Product", "name": "Ultimate Max", "brand": {"@type": "Brand", "name": "White Secret"}, "offers": {"@type": "Offer", "price": "3830", "priceCurrency": "RUB", "availability": "https://schema.org/InStock"}}}]}]</script>
 
-<link rel="preload" as="image" href="img/l_spray.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero.jpg" fetchpriority="high">
 <script async src="https://telegram.org/js/telegram-web-app.js" onload="window.tgInit&&tgInit()"></script>
 </head>
 <body>
@@ -768,6 +808,8 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
 <div class="page" id="p-done"><div class="wrap"><div class="done" id="done"></div></div></div>
 </main>
 
+<button class="totop" id="totop" onclick="toTop()" aria-label="Наверх"><svg class="rg" viewBox="0 0 62 62"><circle cx="31" cy="31" r="29" stroke="#ececef"/><circle id="ttr" cx="31" cy="31" r="29" stroke="#946CE9" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="182.2"/></svg><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="pc" id="ttp">0%</span></button>
+<div class="cur" id="cur"><span id="curT">Смотреть</span></div>
 <div class="sv" id="sv" onclick="if(event.target===this)closeStory()"><div class="fr" id="svFr"></div></div>
 <footer>
   <div class="wrap">
@@ -893,13 +935,14 @@ function card(x,i){
 
 /* ===== главная ===== */
 const HERO_W=['Улыбка,','которую','создают','стоматологи'];
-const SLIDES=[['l_spray','blue-mint'],['l_shade','dry-power-14'],['l_group','liquid-white'],['l_lying','mineral-repair'],['l_kids','cuteq-kiwi']];
+const SLIDES=[['l_spray','blue-mint'],['l_shade','intenso'],['l_group','liquid-pro'],['l_lying','mineral-repair'],['l_kids','cuteq-kiwi'],['l_duo','liquid-white']];const SEG=2.6;
 let slideI=0,slideT;
 function renderHome(){renderStories();renderRB();renderIng();if(!window._ba){window._ba=1;setTimeout(initBA,60)}
   $('heroH').innerHTML=HERO_W.map((w,i)=>`<span class="w"><span style="animation-delay:${.15+i*.09}s">${w}</span></span>`).join(' ');
-  $('stage').insertAdjacentHTML('afterbegin',SLIDES.map(([im,id],i)=>`<div class="slide ${i?'':'on'}"><img src="${big(im)}" alt="" ${i?'loading="lazy"':'fetchpriority="high"'} decoding="async"></div>`).join(''));
+  $('stage').insertAdjacentHTML('afterbegin',`<video id="hv" class="hv" autoplay muted loop playsinline preload="auto" poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video>`);
   $('dots').innerHTML=SLIDES.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
-  setCap();slideT=setInterval(nextSlide,5000);
+  setCap();const hv=$('hv');hv.play&&hv.play().catch(()=>{});
+  const sync=()=>{const k=Math.floor((hv.currentTime+.3)/SEG)%SLIDES.length;if(k!==slideI){const d=$('dots').querySelectorAll('i');d[slideI].classList.remove('on');slideI=k;void d[k].offsetWidth;d[k].classList.add('on');setCap();$('cap').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'})}requestAnimationFrame(sync)};requestAnimationFrame(sync);
   const mq=['Создано стоматологами','99,9% природных компонентов','Сделано в Сибири','Гидроксиапатит','Гуминовые кислоты','Без спирта','Маркировка «Честный знак»'];
   $('mq').innerHTML=[...mq,...mq].map(t=>`<span>${t}</span>`).join('');
   $('tasks').innerHTML=Object.entries(TASKS).map(([k,[n,bg,pid]])=>{const c=P.filter(x=>x.t.includes(k)).length;return `<button class="task" data-r style="background:${bg}" onclick="go('catalog');setTask('${k}');track('task_select',{task:'${k}'})"><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>${n}</h3><span class="n">${c} ${c<5?'средства':'средств'}</span><img src="${IMG[pid]}" alt="" loading="lazy"></button>`}).join('');
@@ -1091,6 +1134,27 @@ const ING=[
 const MOL='<svg class="mol" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.2"><circle cx="50" cy="50" r="9"/><circle cx="20" cy="28" r="6"/><circle cx="80" cy="30" r="7"/><circle cx="28" cy="80" r="6"/><circle cx="78" cy="78" r="5"/><path d="M42 45L25 32M58 46l16-12M44 57L32 74M58 57l15 16"/></svg>';
 function renderIng(){$('ing').innerHTML=ING.map(([h,p,bg,ids])=>`<div class="ing-c" data-r style="background:${bg}">${MOL}<div><h3>${h}</h3><p>${p}</p></div><div class="in">${ids.map(id=>`<button onclick="openProduct('${id}')">${byId(id).n}</button>`).join('')}</div></div>`).join('')}
 
+
+/* ===== back to top ===== */
+function toTop(){const b=$('totop');b.classList.remove('fly');void b.offsetWidth;b.classList.add('fly');track('to_top');
+ const y0=scrollY,t0=performance.now(),D=Math.min(1400,500+y0/12);document.documentElement.style.scrollBehavior='auto';
+ const e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+ const st=now=>{const k=Math.min(1,(now-t0)/D);scrollTo(0,y0*(1-e(k)));if(k<1)requestAnimationFrame(st);else document.documentElement.style.scrollBehavior=''};requestAnimationFrame(st)}
+/* ===== cursor + magnetic ===== */
+(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+ const c=$('cur');let x=-100,y=-100,cx=-100,cy=-100;
+ addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('.card .ph,.task,.st-i,.rb-o,.ba-box');
+  c.classList.toggle('big',!!t);if(t)$('curT').textContent=t.classList.contains('ba-box')?'Тяните':t.classList.contains('rb-o')?'Выбрать':t.classList.contains('st-i')?'Смотреть':t.classList.contains('task')?'Подобрать':'Смотреть';
+  c.classList.toggle('hide',!!e.target.closest('input,select,textarea'))},{passive:true});
+ document.addEventListener('mouseleave',()=>c.classList.add('hide'));document.addEventListener('mouseenter',()=>c.classList.remove('hide'));
+ const loop=()=>{cx+=(x-cx)*.22;cy+=(y-cy)*.22;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
+ document.addEventListener('mousemove',e=>{const b=e.target.closest('.btn,.arr,.icon-btn,.totop');document.querySelectorAll('.mag').forEach(m=>{if(m!==b){m.style.transform='';m.classList.remove('mag')}});
+  if(!b)return;const r=b.getBoundingClientRect();b.classList.add('mag');b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`},{passive:true});
+})();
+/* ===== heading word mask ===== */
+function splitH2(){document.querySelectorAll('.h2:not([data-sp])').forEach(h=>{h.dataset.sp=1;const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach((w,i)=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const o=document.createElement('span');o.className='wm';const s=document.createElement('span');s.textContent=w;s.style.transitionDelay=(i*.035)+'s';o.appendChild(s);f.appendChild(o)});ch.replaceWith(f)}else if(ch.nodeType===1&&ch.tagName!=='BR')walk(ch)})};walk(h);
+ const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io3.unobserve(e.target)}}),{threshold:.2});io3.observe(h)})}
+
 /* ===== квиз ===== */
 const Q=[
  {k:'who',q:'Для кого подбираем уход?',o:[['self','Для себя','@liquid-white-2'],['kid','Для ребёнка','@cuteq-kiwi-2']]},
@@ -1220,8 +1284,12 @@ function observe(){
 }
 function count(el){if(el._d)return;el._d=1;const to=+el.dataset.count,suf=el.dataset.suf||'',t0=performance.now(),dur=1600;
   (function f(t){const k=Math.min(1,(t-t0)/dur),v=Math.round(to*(1-Math.pow(1-k,4)));el.textContent=v.toLocaleString('ru-RU')+suf;if(k<1)requestAnimationFrame(f)})(t0)}
+let lastY=0;
 function onScroll(){
   $('hdr').classList.toggle('sc',scrollY>10);
+  const h=$('hdr'),y=scrollY,isl=y>160;h.classList.toggle('isl',isl);
+  h.classList.toggle('hid',isl&&y>lastY+4&&y>600&&!document.body.classList.contains('lock'));if(y<lastY-4)h.classList.remove('hid');lastY=y;
+  const max=document.documentElement.scrollHeight-innerHeight,pr=max>0?y/max:0;$('ttr').style.strokeDashoffset=182.2*(1-pr);$('ttp').textContent=Math.round(pr*100)+'%';$('totop').classList.toggle('on',y>innerHeight*.8);
   const home=$('p-home').classList.contains('on');
   $('mobCta').classList.toggle('on',!!(home&&scrollY>innerHeight*.9));
   if(!home)return;
@@ -1234,7 +1302,7 @@ addEventListener('scroll',onScroll,{passive:true});
 let annI=0;const ANN=['Бесплатная доставка по России от 2 500 ₽','Подписка −15% на персональный набор','Создано стоматологами Smile Gallery'];
 setInterval(()=>{const a=$('ann'),o=a.querySelector('span');annI=(annI+1)%ANN.length;const n=document.createElement('span');n.className='in';n.textContent=ANN[annI];a.appendChild(n);o.classList.add('out');requestAnimationFrame(()=>requestAnimationFrame(()=>n.classList.remove('in')));setTimeout(()=>o.remove(),700)},4200);
 
-renderHome();observe();onScroll();
+renderHome();observe();onScroll();splitH2();
 setTimeout(()=>document.querySelectorAll('.facts [data-count]').forEach(count),900);
 track('page_view',{page:'home'});
 </script>
