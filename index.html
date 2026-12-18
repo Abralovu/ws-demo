@@ -28,6 +28,24 @@ input,select{font:inherit;color:inherit}
 a{color:inherit;text-decoration:none}
 ::selection{background:var(--lav-soft)}
 html,body{overflow-x:clip}
+.fv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}
+#featImg{transition:opacity .8s}
+/* experts */
+.exp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ex{position:relative;border-radius:var(--r-lg);overflow:hidden;aspect-ratio:9/16;background:#111;cursor:pointer}
+.ex video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ease-out)}
+.ex:hover video{transform:scale(1.04)}
+.ex::after{content:"";position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.55));pointer-events:none}
+.ex .pl{position:absolute;left:16px;bottom:16px;z-index:1;color:#fff;display:flex;align-items:center;gap:10px;font-size:14px;font-weight:500}
+.ex .pl i{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.25);backdrop-filter:blur(8px);display:grid;place-items:center;font-style:normal}
+.ex .sn{position:absolute;right:14px;top:14px;z-index:1;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.35);color:#fff;display:grid;place-items:center;font-size:14px}
+.exp-miss{display:none}
+@media(max-width:900px){.exp{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:62%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.ex{scroll-snap-align:start}}
+/* telegram */
+.in-tg .mob-cta,.in-tg #mobCta{display:none!important}
+.in-tg .totop{bottom:20px}
+.tgfill{display:flex;align-items:center;gap:10px;width:100%;justify-content:center;height:50px;border-radius:999px;background:#2AABEE;color:#fff;font-weight:500;margin-bottom:14px}
+
 /* island header */
 header{transition:transform .6s var(--ease-out),top .6s var(--ease-out),box-shadow .4s,background .4s}
 header .hdr{transition:max-width .7s var(--ease-out),padding .7s var(--ease-out),height .6s var(--ease-out)}
@@ -235,6 +253,7 @@ section.wrap+section.wrap{padding-top:120px}
 .stage .dots i.on::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:left;animation:prog 5s linear forwards}
 @keyframes prog{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .stage .dots i.on::after{animation-duration:2.6s}
+.brandv .stage .dots i.on::after{animation-duration:4s}
 .hv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .float{position:absolute;right:-14px;top:18%;background:#fff;border-radius:18px;padding:14px 16px;box-shadow:0 20px 50px rgba(35,37,47,.12);font-size:13px;animation:fl 6s ease-in-out infinite}
 .float b{display:block;font-size:22px;font-weight:500;letter-spacing:-.02em}
@@ -658,6 +677,11 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
     <div style="text-align:center;margin-top:48px" data-r><button class="link" onclick="go('catalog')">Смотреть все 22 продукта</button></div>
   </section>
 
+  <section class="wrap" id="expSec">
+    <div class="sec-h" data-r><h2 class="h2">Специалисты<br>рекомендуют</h2><p class="lead">Стоматологи и&nbsp;гигиенисты о&nbsp;средствах White Secret. Нажмите, чтобы смотреть со&nbsp;звуком.</p></div>
+    <div class="exp" id="exp"></div>
+  </section>
+
   <section class="wrap">
     <div class="sec-h" data-r><h2 class="h2">До 8 тонов<br>за один курс</h2><p class="lead">Потяните ползунок. Полоски работают на&nbsp;пероксиде карбамида и&nbsp;не&nbsp;повреждают эмаль — эффект виден после первой процедуры.</p></div>
     <div class="ba">
@@ -814,7 +838,6 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
 </main>
 
 <button class="totop" id="totop" onclick="toTop()" aria-label="Наверх"><svg class="rg" viewBox="0 0 62 62"><circle cx="31" cy="31" r="29" stroke="#ececef"/><circle id="ttr" cx="31" cy="31" r="29" stroke="#946CE9" stroke-linecap="round" stroke-dasharray="182.2" stroke-dashoffset="182.2"/></svg><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 19V5M6 11l6-6 6 6"/></svg><span class="pc" id="ttp">0%</span></button>
-<div class="cur" id="cur"><span id="curT">Смотреть</span></div>
 <div class="sv" id="sv" onclick="if(event.target===this)closeStory()"><div class="fr" id="svFr"></div></div>
 <footer>
   <div class="wrap">
@@ -942,17 +965,21 @@ function card(x,i){
 const HERO_W=['Улыбка,','которую','создают','стоматологи'];
 const SLIDES=[['l_spray','blue-mint'],['l_shade','intenso'],['l_group','liquid-pro'],['l_lying','mineral-repair'],['l_kids','cuteq-kiwi'],['l_duo','liquid-white']];const SEG=2.6;
 let slideI=0,slideT;
-function renderHome(){renderStories();renderRB();renderIng();if(!window._ba){window._ba=1;setTimeout(initBA,60)}
+function renderHome(){renderExp();renderStories();renderRB();renderIng();if(!window._ba){window._ba=1;setTimeout(initBA,60)}
   $('heroH').innerHTML=HERO_W.map((w,i)=>`<span class="w"><span style="animation-delay:${.15+i*.09}s">${w}</span></span>`).join(' ');
-  $('stage').insertAdjacentHTML('afterbegin',`<video id="hv" class="hv" autoplay muted loop playsinline preload="auto" poster="img/hero.jpg"><source src="img/hero.mp4" type="video/mp4"></video>`);
+  $('stage').insertAdjacentHTML('afterbegin',`<video id="hv" class="hv" autoplay muted loop playsinline preload="auto" poster="img/hero.jpg"></video>`);
   $('dots').innerHTML=SLIDES.map((_,i)=>`<i class="${i?'':'on'}"></i>`).join('');
-  setCap();const hv=$('hv');hv.play&&hv.play().catch(()=>{});
-  const sync=()=>{const k=Math.floor((hv.currentTime+.3)/SEG)%SLIDES.length;if(k!==slideI){const d=$('dots').querySelectorAll('i');d[slideI].classList.remove('on');slideI=k;void d[k].offsetWidth;d[k].classList.add('on');setCap();$('cap').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'})}requestAnimationFrame(sync)};requestAnimationFrame(sync);
+  setCap();const hv=$('hv');const mob=innerWidth<700;let brand=true;
+  hv.src=mob?'img/v/hero-vid-mobile.mp4':'img/v/hero-vid.mp4';
+  hv.onerror=()=>{if(brand){brand=false;hv.src='img/hero.mp4';hv.play().catch(()=>{})}};
+  hv.addEventListener('loadedmetadata',()=>{document.documentElement.classList.toggle('brandv',brand)});
+  hv.play&&hv.play().catch(()=>{});
+  const sync=()=>{const k=brand?Math.floor(performance.now()/4000)%SLIDES.length:Math.floor((hv.currentTime+.3)/SEG)%SLIDES.length;if(k!==slideI){const d=$('dots').querySelectorAll('i');d[slideI].classList.remove('on');slideI=k;void d[k].offsetWidth;d[k].classList.add('on');setCap();$('cap').animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:500,easing:'cubic-bezier(.16,1,.3,1)'})}requestAnimationFrame(sync)};requestAnimationFrame(sync);
   const mq=['Создано стоматологами','99,9% природных компонентов','Сделано в Сибири','Гидроксиапатит','Гуминовые кислоты','Без спирта','Маркировка «Честный знак»'];
   $('mq').innerHTML=[...mq,...mq].map(t=>`<span>${t}</span>`).join('');
   $('tasks').innerHTML=Object.entries(TASKS).map(([k,[n,bg,pid]])=>{const c=P.filter(x=>x.t.includes(k)).length;return `<button class="task" data-r style="background:${bg}" onclick="go('catalog');setTask('${k}');track('task_select',{task:'${k}'})"><span class="go"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span><h3>${n}</h3><span class="n">${c} ${c<5?'средства':'средств'}</span><img src="${IMG[pid]}" alt="" loading="lazy"></button>`}).join('');
   setRail('hits');
-  $('featImg').src=big('siberian-care-2');
+  $('featImg').src=big('siberian-care-2');{const fv=document.createElement('video');Object.assign(fv,{muted:true,loop:true,playsInline:true,autoplay:true,preload:'metadata'});fv.setAttribute('playsinline','');fv.className='fv';fv.src='img/v/siberian-care-cta.mp4';fv.oncanplay=()=>{$('featImg').style.opacity=0;fv.style.opacity=1};$('featImg').after(fv)}
   qdemoLoop();
   $('faq').innerHTML=FAQ.map(([q,a])=>accItem(q,a)).join('');
   maniSplit();
@@ -1046,7 +1073,7 @@ let cart=[];
 function addToCart(id,q,sub,src,el,set,freq){
   const ex=cart.find(l=>l.id===id&&l.sub===!!sub&&(l.set||'')===(set||''));
   if(ex)ex.q+=q;else cart.push({id,q,sub:!!sub,set:set||'',freq:freq||2});
-  updCnt();fly(el,id);track('add_to_cart',{id,qty:q,subscription:!!sub,source:src});
+  updCnt();tgHaptic();fly(el,id);track('add_to_cart',{id,qty:q,subscription:!!sub,source:src});
   if(!set)toast(`${byId(id).n} — в корзине`,byId(id).img);
   if($('cart').classList.contains('on'))renderCart();
 }
@@ -1145,20 +1172,33 @@ function toTop(){const b=$('totop');b.classList.remove('fly');void b.offsetWidth
  const y0=scrollY,t0=performance.now(),D=Math.min(1400,500+y0/12);document.documentElement.style.scrollBehavior='auto';
  const e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
  const st=now=>{const k=Math.min(1,(now-t0)/D);scrollTo(0,y0*(1-e(k)));if(k<1)requestAnimationFrame(st);else document.documentElement.style.scrollBehavior=''};requestAnimationFrame(st)}
-/* ===== cursor + magnetic ===== */
-(function(){if(!matchMedia('(hover:hover) and (pointer:fine)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
- const c=$('cur');let x=-100,y=-100,cx=-100,cy=-100;
- addEventListener('mousemove',e=>{x=e.clientX;y=e.clientY;const t=e.target.closest('.card .ph,.task,.st-i,.rb-o,.ba-box');
-  c.classList.toggle('big',!!t);if(t)$('curT').textContent=t.classList.contains('ba-box')?'Тяните':t.classList.contains('rb-o')?'Выбрать':t.classList.contains('st-i')?'Смотреть':t.classList.contains('task')?'Подобрать':'Смотреть';
-  c.classList.toggle('hide',!!e.target.closest('input,select,textarea'))},{passive:true});
- document.addEventListener('mouseleave',()=>c.classList.add('hide'));document.addEventListener('mouseenter',()=>c.classList.remove('hide'));
- const loop=()=>{cx+=(x-cx)*.22;cy+=(y-cy)*.22;c.style.transform=`translate(${cx}px,${cy}px)`;requestAnimationFrame(loop)};loop();
- document.addEventListener('mousemove',e=>{const b=e.target.closest('.btn,.arr,.icon-btn,.totop');document.querySelectorAll('.mag').forEach(m=>{if(m!==b){m.style.transform='';m.classList.remove('mag')}});
-  if(!b)return;const r=b.getBoundingClientRect();b.classList.add('mag');b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.28}px)`},{passive:true});
-})();
+
 /* ===== heading word mask ===== */
 function splitH2(){document.querySelectorAll('.h2:not([data-sp])').forEach(h=>{h.dataset.sp=1;const walk=n=>{[...n.childNodes].forEach(ch=>{if(ch.nodeType===3){const f=document.createDocumentFragment();ch.textContent.split(/(\s+)/).forEach((w,i)=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return}const o=document.createElement('span');o.className='wm';const s=document.createElement('span');s.textContent=w;s.style.transitionDelay=(i*.035)+'s';o.appendChild(s);f.appendChild(o)});ch.replaceWith(f)}else if(ch.nodeType===1&&ch.tagName!=='BR')walk(ch)})};walk(h);
  const io3=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io3.unobserve(e.target)}}),{threshold:.2});io3.observe(h)})}
+
+
+/* ===== experts ===== */
+const EXP=['360/n5ftx6ftm0zgii6ozro4oy3yakfhn5ex','836/cnt833kxjhl3qdegq35d0td5ct7nq5di','e29/txzdmpkcxm19y7ud5ryw9w6xeo9vyfmt','48f/7x2enu9apwm5fttmk428xo3yxmrh5jrr'].map(x=>'img/v/exp-'+x.split('/')[1].slice(0,8)+'.mp4');
+function renderExp(){let ok=0;$('exp').innerHTML=EXP.map((u,i)=>`<div class="ex" data-r onclick="expSound(this)"><video src="${u}" muted loop playsinline preload="metadata"></video><span class="sn">🔇</span><span class="pl"><i>▶</i>Смотреть</span></div>`).join('');
+ $('exp').querySelectorAll('video').forEach(v=>{v.onerror=()=>{v.closest('.ex').remove();if(!$('exp').children.length)$('expSec').style.display='none'}});
+ const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.4});
+ $('exp').querySelectorAll('video').forEach(v=>io.observe(v))}
+function expSound(el){const v=el.querySelector('video');const on=v.muted;$('exp').querySelectorAll('video').forEach(o=>{o.muted=true;o.closest('.ex').querySelector('.sn').textContent='🔇'});v.muted=!on;if(on){v.currentTime=0;v.play()}el.querySelector('.sn').textContent=on?'🔊':'🔇';track('expert_video',{i:[...el.parentNode.children].indexOf(el)})}
+/* ===== Telegram Mini App ===== */
+const TG=()=>window.Telegram&&Telegram.WebApp&&Telegram.WebApp.initData?Telegram.WebApp:null;
+function tgHaptic(t){try{const tg=TG();tg&&tg.HapticFeedback.impactOccurred(t||'light')}catch(e){}}
+function tgSync(){const tg=TG();if(!tg)return;try{
+ const onCo=$('p-checkout').classList.contains('on'),onHome=$('p-home').classList.contains('on');
+ if(cart.length&&!onCo&&!$('p-done')?.classList.contains('on')){tg.MainButton.setParams({text:'Оформить · '+rub(subtotal()),color:'#23252f',text_color:'#ffffff'});tg.MainButton.show()}else tg.MainButton.hide();
+ onHome?tg.BackButton.hide():tg.BackButton.show()}catch(e){}}
+window.tgInit=function(){try{const tg=TG();if(!tg)return;tg.ready();tg.expand();document.documentElement.classList.add('in-tg');
+ try{tg.setHeaderColor('#ffffff');tg.setBackgroundColor('#ffffff');tg.disableVerticalSwipes&&tg.disableVerticalSwipes()}catch(e){}
+ tg.MainButton.onClick(()=>{tgHaptic('medium');go('checkout');track('begin_checkout',{src:'tg_main_button'})});
+ tg.BackButton.onClick(()=>{tgHaptic();if(document.body.classList.contains('lock'))closeAll();else go('home')});
+ const u=tg.initDataUnsafe&&tg.initDataUnsafe.user;if(u&&!co.name)co.name=[u.first_name,u.last_name].filter(Boolean).join(' ');
+ setInterval(tgSync,400);tgSync()}catch(e){}};
+function tgContact(){const tg=TG();if(!tg)return;tg.requestContact((ok,r)=>{try{const c=r&&r.responseUnsafe&&r.responseUnsafe.contact;if(c){co.phone='+'+String(c.phone_number).replace(/^\+/,'');co.name=co.name||[c.first_name,c.last_name].filter(Boolean).join(' ');renderCheckout();tgHaptic('medium')}}catch(e){}})}
 
 /* ===== квиз ===== */
 const Q=[
@@ -1247,7 +1287,7 @@ function renderCheckout(){
   renderOsum();
 }
 function stepBody(k){
-  if(k==='contact')return `<div class="f2"><div class="fld"><input id="fName" placeholder=" " value="${co.name}"><label>Имя</label></div><div class="fld"><input id="fPhone" placeholder=" " value="${co.phone}" inputmode="tel"><label>Телефон</label></div></div><div class="fld"><input id="fEmail" placeholder=" " value="${co.email}" inputmode="email"><label>Email — для чека</label></div><button class="btn" onclick="saveContact()">Продолжить</button>`;
+  if(k==='contact')return `${TG()?'<button class="tgfill" onclick="tgContact()">Заполнить из Telegram</button>':''}<div class="f2"><div class="fld"><input id="fName" placeholder=" " value="${co.name}"><label>Имя</label></div><div class="fld"><input id="fPhone" placeholder=" " value="${co.phone}" inputmode="tel"><label>Телефон</label></div></div><div class="fld"><input id="fEmail" placeholder=" " value="${co.email}" inputmode="email"><label>Email — для чека</label></div><button class="btn" onclick="saveContact()">Продолжить</button>`;
   if(k==='dlv')return DLV.map(o=>`<div class="rad ${co.dlv===o.k?'on':''}" onclick="co.dlv='${o.k}';track('select_shipping',{type:'${o.k}'});renderCheckout()"><span class="dot"></span><span class="t">${o.n}<small>${dTxt(o)}</small></span><b style="font-weight:500">${dCost(o)?rub(dCost(o)):'Бесплатно'}</b></div>`).join('')+`<div class="fld" style="margin-top:14px"><input id="fAddr" placeholder=" " value="${co.addr}"><label>${co.dlv==='cdek'||co.dlv==='bb'?'Город и пункт выдачи':'Адрес доставки'}</label></div><button class="btn" onclick="co.addr=$('fAddr').value;co.step++;track('add_shipping_info',{type:co.dlv});renderCheckout()">Продолжить</button>`;
   if(k==='pay')return `<div class="rad ${co.pay==='sbp'?'on':''}" onclick="co.pay='sbp';renderCheckout()"><span class="dot"></span><span class="t">СБП<small>Оплата по QR в приложении банка</small></span><span class="ic">СБП</span></div><div class="rad ${co.pay==='card'?'on':''}" onclick="co.pay='card';renderCheckout()"><span class="dot"></span><span class="t">Банковская карта<small>МИР · Visa · Mastercard</small></span><span class="ic">МИР</span></div>
   <label class="chk"><input type="checkbox" ${co.pd?'checked':''} onchange="co.pd=this.checked;renderCheckout()">Согласен на обработку персональных данных и с условиями оферты</label>
@@ -1312,7 +1352,7 @@ setTimeout(()=>document.querySelectorAll('.facts [data-count]').forEach(count),9
 track('page_view',{page:'home'});
 </script>
 <script>
-window.tgInit=function(){try{const tg=window.Telegram&&Telegram.WebApp;if(tg&&tg.initData){tg.ready();tg.expand();document.documentElement.classList.add('in-tg');try{tg.setHeaderColor('#ffffff');tg.setBackgroundColor('#ffffff')}catch(e){}}}catch(e){}};if(window.Telegram)tgInit();
+if(window.Telegram)tgInit();
 </script>
 </body>
 </html>
