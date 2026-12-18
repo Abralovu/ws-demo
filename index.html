@@ -35,6 +35,9 @@ header.isl{top:10px;background:transparent!important;box-shadow:none!important;b
 header.isl .hdr{max-width:860px;height:58px;padding:0 10px 0 14px;border-radius:999px;background:rgba(255,255,255,.72);backdrop-filter:saturate(1.8) blur(18px);-webkit-backdrop-filter:saturate(1.8) blur(18px);box-shadow:0 12px 40px rgba(35,37,47,.14),inset 0 0 0 1px rgba(255,255,255,.6);pointer-events:auto}
 header.isl .nav{gap:18px;font-size:14px;margin-left:8px}
 .nav button{white-space:nowrap}
+.nav2{margin:0 14px 0 0}
+header.isl .nav2{margin:0 6px 0 0}
+header.isl .hdr{grid-template-columns:1fr auto 1fr}
 header.isl .hdr{max-width:900px}
 header.isl .logo span{max-width:0;opacity:0}
 header.isl .proto{display:none}
@@ -584,12 +587,14 @@ footer{background:var(--tile);margin-top:110px;padding:72px 0 40px}
     <nav class="nav">
       <button data-nav="catalog" onclick="go('catalog')">Магазин</button>
       <button data-nav="quiz" onclick="startQuiz('nav')">Подбор ухода</button>
-      <button data-nav="subs" onclick="go('home','subs')">Подписка</button>
-      <button data-nav="about" onclick="go('home','about')">О бренде</button>
     </nav>
   </div>
   <button class="logo" onclick="go('home')" aria-label="White Secret"><svg viewBox="0 0 30 30" fill="none" stroke="currentColor" stroke-width="1.1"><circle cx="15" cy="15" r="14.2"/><path d="M8.6 10.8l3.1 8.8 3.3-7.4 3.3 7.4 3.1-8.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span>WHITE SECRET</span></button>
   <div class="hr">
+    <nav class="nav nav2">
+      <button data-nav="subs" onclick="go('home','subs')">Подписка</button>
+      <button data-nav="about" onclick="go('home','about')">О бренде</button>
+    </nav>
     <span class="proto">прототип</span>
     <button class="icon-btn" onclick="openSearch()" aria-label="Поиск"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
     <button class="icon-btn" id="cartIc" onclick="openCart()" aria-label="Корзина"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h14l-1.2 11.2a1 1 0 0 1-1 .8H7.2a1 1 0 0 1-1-.8L5 8z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg><span class="cnt" id="cnt">0</span></button>
